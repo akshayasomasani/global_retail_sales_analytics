@@ -22,3 +22,20 @@ The project integrates four relational data sources:
 ## Visualizations & Reports
 - **Python Chart:** Generated automated bar plots via Seaborn displaying profit margins across product categories.
 - **Excel Report:** Exported a structured, multi-sheet workbook ([retail_final_report.xlsx](retail_final_report.xlsx)) utilized for interactive PivotTable dashboards.
+## 📊 Power BI Executive Dashboard
+
+![Global Retail Sales Power BI Dashboard](dashboard_preview.png)
+
+### Key Technical Implementation
+* **Data Modeling (Star Schema):** Connected the `sales-data` fact table to three lookup dimensions (`products`, `people-tel`, and `geo`) using 1-to-many (`1:*`) relationships.
+* **ETL & Power Query:** Standardized column headers, enforced currency/date data types, and validated referential keys across all four tables.
+* **Custom DAX Measures:**
+  * `Total Revenue = SUM('sales-data'[Amount])`
+  * `Total Cost = SUMX('sales-data', 'sales-data'[Boxes] * RELATED(products[Cost per Box]))`
+  * `Profit = [Total Revenue] - [Total Cost]`
+  * `Profit Margin % = DIVIDE([Profit], [Total Revenue])`
+
+### Business Highlights
+* **Top Region:** APAC leads total revenue at **$22.01M**, followed by the Americas and Europe.
+* **Top Profit Driver:** The **Bars** product category generates the highest net profit, contributing to an overall company profit margin of **77.61%**.
+* **Interactive Filtering:** Includes dynamic slicers for **Region**, **Product Category**, and **Year**.
